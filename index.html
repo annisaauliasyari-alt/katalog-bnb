@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>barenbliss (BNB) Official Smart Store | Beauty in-Joy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bnb-pink: #ffafcc;
+            --bnb-dark-pink: #fb6f92;
+            --bnb-soft-bg: #fff5f7;
+            --tiktok-black: #121212;
+            --instagram-purple: #E1306C;
+            --text: #333;
+            --glass: rgba(255, 255, 255, 0.92);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bnb-soft-bg); color: var(--text); overflow-x: hidden; }
+
+        /* --- Marquee Promo --- */
+        .promo-bar {
+            background: var(--tiktok-black); color: white; padding: 10px;
+            font-size: 0.8rem; font-weight: 600; letter-spacing: 1px;
+            overflow: hidden; white-space: nowrap;
+        }
+
+        /* --- Navbar --- */
+        nav {
+            background: var(--glass); backdrop-filter: blur(10px);
+            padding: 15px 8%; display: flex; justify-content: space-between;
+            align-items: center; position: sticky; top: 0; z-index: 1000;
+            border-bottom: 2px solid var(--bnb-pink);
+        }
+        .logo-box { display: flex; flex-direction: column; text-decoration: none; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--bnb-dark-pink); font-weight: bold; }
+        .sub-logo { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 3px; color: #555; font-weight: 600; }
+        
+        .search-container { position: relative; width: 280px; }
+        .search-container input {
+            width: 100%; padding: 10px 15px 10px 40px; border-radius: 25px;
+            border: 2px solid var(--bnb-dark-pink); outline: none; font-size: 0.85rem;
+        }
+        .search-container i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--bnb-dark-pink); }
+
+        .nav-icons { display: flex; gap: 15px; align-items: center; }
+        
+        .nav-social-btn {
+            text-decoration: none; font-size: 0.8rem; font-weight: bold;
+            padding: 6px 12px; border-radius: 20px; color: white;
+            display: flex; align-items: center; gap: 6px; transition: 0.2s;
+        }
+        .nav-social-btn.ig { background: var(--instagram-purple); }
+        .nav-social-btn.tt { background: var(--tiktok-black); }
+        .nav-social-btn:hover { opacity: 0.85; transform: scale(1.02); }
+
+        .cart-icon { position: relative; cursor: pointer; font-size: 1.5rem; color: var(--tiktok-black); margin-left: 5px; }
+        .cart-count {
+            position: absolute; top: -8px; right: -8px;
+            background: var(--bnb-dark-pink); color: white; font-size: 0.65rem;
+            padding: 3px 7px; border-radius: 50%; font-weight: bold;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 40px 8%; background: white; border-bottom: 3px solid var(--bnb-pink);
+            text-align: center;
+        }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #111; }
+        .hero h1 span { color: var(--bnb-dark-pink); }
+        .hero p { color: #555; font-size: 0.95rem; margin: 10px auto 0; max-width: 800px; }
+
+        /* --- Filter Controls --- */
+        .controls { text-align: center; padding: 30px 0 10px; }
+        .filter-btn {
+            background: white; border: 2px solid var(--bnb-pink);
+            padding: 10px 25px; border-radius: 25px; cursor: pointer; margin: 5px; font-weight: 600; transition: 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover { background: var(--bnb-dark-pink); color: white; border-color: var(--bnb-dark-pink); }
+
+        /* --- Products Grid --- */
+        .products { padding: 10px 8% 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 25px; max-width: 1400px; margin: 0 auto; }
+        .card { background: white; border-radius: 16px; overflow: hidden; transition: 0.3s; position: relative; display: flex; flex-direction: column; border: 1px solid rgba(251, 111, 146, 0.2); }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 12px 25px rgba(251, 111, 146, 0.15); border-color: var(--bnb-dark-pink); }
+        .badge { position: absolute; top: 12px; left: 12px; background: var(--bnb-dark-pink); color: white; padding: 4px 10px; border-radius: 6px; font-size: 0.65rem; font-weight: bold; z-index: 1; }
+        .img-box { width: 100%; height: 240px; overflow: hidden; background: #fff; position: relative; }
+        .img-box img { width: 100%; height: 100%; object-fit: contain; padding: 15px; transition: 0.4s; }
+        
+        .info { padding: 15px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .category-tag { font-size: 0.7rem; color: #888; font-weight: bold; text-transform: uppercase; }
+        .product-title { font-size: 0.95rem; font-weight: 600; height: 45px; display: flex; align-items: center; justify-content: center; color: #222; margin: 5px 0; }
+        .price { color: var(--bnb-dark-pink); font-weight: 800; font-size: 1.15rem; margin-bottom: 10px; }
+        .add-btn { background: var(--bnb-dark-pink); color: white; border: none; width: 100%; padding: 10px; border-radius: 10px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+        .add-btn:hover { background: #333; }
+
+        /* --- Brand Info Section --- */
+        .divider-title {
+            text-align: center; font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--bnb-dark-pink); margin: 50px 0 10px; position: relative;
+        }
+        .divider-title::after { content: ''; display: block; width: 80px; height: 3px; background: var(--bnb-dark-pink); margin: 8px auto 0; }
+
+        .brand-info { padding: 20px 8% 40px; max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .info-card { background: white; padding: 30px; border-radius: 20px; border: 1px solid rgba(251, 111, 146, 0.2); box-shadow: 0 10px 20px rgba(0,0,0,0.02); display: flex; flex-direction: column; justify-content: space-between; }
+        .info-card h3 { font-family: 'Playfair Display', serif; color: var(--bnb-dark-pink); margin-bottom: 15px; font-size: 1.4rem; display: flex; align-items: center; gap: 10px; }
+        .info-card p, .info-card li { font-size: 0.9rem; color: #555; line-height: 1.6; }
+        .info-card ul { margin-left: 18px; }
+
+        .social-link-wrapper { display: flex; gap: 10px; margin-top: 15px; }
+        .btn-social-large {
+            flex: 1; text-align: center; padding: 12px; border-radius: 10px;
+            color: white; font-weight: bold; text-decoration: none; font-size: 0.85rem;
+            display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s;
+        }
+        .btn-social-large.ig { background: var(--instagram-purple); }
+        .btn-social-large.tt { background: var(--tiktok-black); }
+        .btn-social-large:hover { opacity: 0.9; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+        .store-section { background: white; padding: 50px 8%; border-top: 1px solid rgba(251, 111, 146, 0.2); }
+        .store-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+
+        /* --- Cart Sidebar --- */
+        .cart-sidebar {
+            position: fixed; top: 0; right: -400px; width: 380px; height: 100%; background: white; z-index: 2000; transition: 0.4s;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1); padding: 30px; display: flex; flex-direction: column;
+        }
+        .cart-sidebar.active { right: 0; }
+        .cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid var(--bnb-pink); }
+        #cart-items { flex-grow: 1; overflow-y: auto; }
+        .cart-item { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+        .cart-item-img { width: 60px; height: 60px; object-fit: contain; border-radius: 8px; border: 1px solid #eee; background: #fff; }
+        .quantity-control { display: flex; align-items: center; gap: 10px; margin-top: 5px; }
+        .qty-btn { background: #fff; border: 1px solid var(--bnb-pink); width: 25px; height: 25px; border-radius: 4px; cursor: pointer; }
+        .cart-footer { border-top: 2px solid var(--bnb-pink); padding-top: 20px; }
+        .checkout-btn { background: var(--bnb-dark-pink); color: white; border: none; padding: 15px; border-radius: 12px; cursor: pointer; width: 100%; font-weight: bold; }
+
+        /* --- Modal Overlay --- */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 3000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: 0.3s; }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-box { background: white; padding: 30px; border-radius: 20px; width: 90%; max-width: 450px; position: relative; border: 2px solid var(--bnb-pink); }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 5px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--bnb-pink); outline: none; }
+        .submit-wa-btn { background: #25D366; color: white; border: none; width: 100%; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+
+        /* --- WIDGET CHATBOT BALLOON --- */
+        .chat-bubble-container {
+            position: fixed; bottom: 30px; right: 30px; z-index: 4000;
+            display: flex; flex-direction: column; align-items: flex-end;
+        }
+        .chat-trigger {
+            background: var(--bnb-dark-pink); color: white; width: 60px; height: 60px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; cursor: pointer; box-shadow: 0 8px 20px rgba(251, 111, 146, 0.4);
+            transition: 0.3s ease; position: relative;
+        }
+        .chat-trigger:hover { transform: scale(1.08); background: #e05375; }
+        .chat-trigger .notification-dot {
+            position: absolute; top: 2px; right: 2px; width: 12px; height: 12px;
+            background: #25D366; border-radius: 50%; border: 2px solid white;
+        }
+        
+        /* Jendela Obrolan Mini */
+        .chat-window {
+            width: 330px; height: 430px; background: white; border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 2px solid var(--bnb-pink);
+            display: none; flex-direction: column; overflow: hidden; margin-bottom: 15px;
+            animation: slideUp 0.3s ease forwards;
+        }
+        .chat-window.active { display: flex; }
+        .chat-header-bot {
+            background: var(--bnb-dark-pink); color: white; padding: 15px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .chat-bot-profile { display: flex; align-items: center; gap: 10px; }
+        .chat-bot-avatar {
+            width: 35px; height: 35px; background: white; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; color: var(--bnb-dark-pink); font-weight: bold;
+        }
+        .chat-bot-info h4 { font-size: 0.9rem; font-weight: 600; }
+        .chat-bot-info span { font-size: 0.7rem; color: rgba(255,255,255,0.8); }
+
+        .chat-body {
+            flex-grow: 1; padding: 15px; background: #fffbfb;
+            overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+        }
+        .msg-bubble { max-width: 80%; padding: 10px 14px; border-radius: 14px; font-size: 0.85rem; line-height: 1.4; }
+        .msg-bubble.bot { background: #f0f0f0; color: #333; align-self: flex-start; border-top-left-radius: 2px; }
+        
+        /* Opsi Tombol Bantuan Otomatis */
+        .chat-options { display: flex; flex-direction: column; gap: 8px; margin-top: 5px; }
+        .opt-btn {
+            background: white; border: 1px solid var(--bnb-pink); color: var(--bnb-dark-pink);
+            padding: 8px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600;
+            text-align: left; cursor: pointer; transition: 0.2s;
+        }
+        .opt-btn:hover { background: var(--bnb-soft-bg); border-color: var(--bnb-dark-pink); }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer { background: var(--tiktok-black); color: white; text-align: center; padding: 35px; border-top: 4px solid var(--bnb-dark-pink); }
+    </style>
+</head>
+<body>
+
+    <div class="promo-bar">
+        <marquee scrollamount="5">💖 <strong>BARENBLISS KOREA:</strong> CELEBRATE YOUR BEAUTY IN-JOY! DAPATKAN VOUCHER LIVE TIKTOK UP TO 40% OFF DAN BUNDLING EXCLUSIVE VIA CHECKOUT WHATSAPP SEKARANG! 🌟</marquee>
+    </div>
+
+    <nav>
+        <a href="#" class="logo-box">
+            <span class="logo">barenbliss</span>
+            <span class="sub-logo">B+N+B Official Store</span>
+        </a>
+        <div class="search-container">
+            <i class="fas fa-search"></i>
+            <input type="text" id="smartSearch" placeholder="Cari Lip Tint, Cushion, Serum BNB..." onkeyup="filterProducts()">
+        </div>
+        <div class="nav-icons">
+            <a href="https://www.instagram.com/barenbliss_id/" target="_blank" class="nav-social-btn ig">
+                <i class="fab fa-instagram"></i> Instagram
+            </a>
+            <a href="https://www.tiktok.com/@barenbliss_id" target="_blank" class="nav-social-btn tt">
+                <i class="fab fa-tiktok"></i> TikTok
+            </a>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Official Brand <span>Catalog</span></h1>
+        <p>Silahkan pilih produk barenbliss terlaris pilihan kamu di bawah ini dan lakukan checkout dengan mudah terintegrasi sistem WhatsApp ya sahabat Bnb!</p>
+    </header>
+
+    <div class="controls">
+        <button class="filter-btn active" onclick="changeCategory('all', this)">Semua Produk (50)</button>
+        <button class="filter-btn" onclick="changeCategory('lips', this)">Lips Product (18)</button>
+        <button class="filter-btn" onclick="changeCategory('face', this)">Face Base (14)</button>
+        <button class="filter-btn" onclick="changeCategory('eyes', this)">Eyes & Cheek (9)</button>
+        <button class="filter-btn" onclick="changeCategory('skincare', this)">Skincare (5)</button>
+        <button class="filter-btn" onclick="changeCategory('bodycare', this)">Body Care (4)</button>
+    </div>
+
+    <section class="products" id="product-grid"></section>
+
+    <h2 class="divider-title">Tentang barenbliss</h2>
+    
+    <section class="brand-info">
+        <div class="info-card">
+            <div>
+                <h3><i class="fas fa-bullseye"></i> Visi & Misi</h3>
+                <p><strong>Visi:</strong> Menjadi pemimpin pasar tren kecantikan clean-beauty global yang meredefinisi standar kecantikan fungsional, membawa kegembiraan murni bagi setiap individu di dunia.</p><br>
+                <p><strong>Misi:</strong> Menghadirkan produk kosmetik dan skincare inovatif hasil kolaborasi bahan alami bermutu tinggi dengan riset sains laboratorium bersertifikat EWG aman tanpa merusak kulit.</p>
+            </div>
+        </div>
+        <div class="info-card">
+            <div>
+                <h3><i class="fas fa-star"></i> Keunggulan BNB</h3>
+                <ul>
+                    <li><strong>Cruelty-Free & No Harm:</strong> Berkomitmen penuh melarang penggunaan lebih dari 2.000 bahan berbahaya (No Alcohol, No Talc, No Parabens).</li>
+                    <li><strong>Skincare-Infused Makeup:</strong> Memadukan formula riasan intens dengan nutrisi alami bunga pilihan (Triple Flower Essence).</li>
+                    <li><strong>Bliss Moments:</strong> Produk bertekstur ringan dengan aroma buah segar manis yang menenangkan.</li>
+                </ul>
+            </div>
+            <div class="social-link-wrapper">
+                <a href="https://www.instagram.com/barenbliss_id/" target="_blank" class="btn-social-large ig">
+                    <i class="fab fa-instagram"></i> Kunjungi Instagram
+                </a>
+                <a href="https://www.tiktok.com/@barenbliss_id" target="_blank" class="btn-social-large tt">
+                    <i class="fab fa-tiktok"></i> Kunjungi TikTok
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="store-section">
+        <div class="store-grid">
+            <div class="info-card">
+                <h3><i class="fas fa-map-marker-alt"></i> Lokasi Offline Store (Jakarta)</h3>
+                <p><strong>barenbliss Flagship Counter - Sociolla Store</strong><br>
+                Kota Kasablanka Mall, Lantai LG.<br>
+                Jl. Casablanca Raya No.88, Tebet, Jakarta Selatan, DKI Jakarta 12870.</p><br>
+                <p style="font-size: 0.8rem; color: #888;">*Tersedia juga secara nasional di gerai resmi Watson, Guardian, dan Dan+Dan area Jabodetabek.</p>
+            </div>
+            <div class="info-card">
+                <h3><i class="fas fa-clock"></i> Jam Operasional Counter</h3>
+                <p>Setiap Hari (Senin - Minggu)<br>
+                <strong>Buka Toko: 10.00 WIB<br>Tutup Toko: 22.00 WIB</strong></p><br>
+                <p style="font-size: 0.8rem; color: #888;">*Waktu operasional offline store mengikuti kebijakan mall. Untuk sistem pesanan online web katalog WhatsApp ini tetap melayani order masuk selama 24 Jam penuh.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Kantong Belanja BNB</h3>
+            <i class="fas fa-times close-cart" onclick="toggleCart()"></i>
+        </div>
+        <div id="cart-items"></div>
+        <div class="cart-footer">
+            <div class="total-box">
+                <span>Subtotal:</span>
+                <span id="total-price" style="color: var(--bnb-dark-pink);">Rp 0</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckoutModal()">Klaim Order via WA</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-box">
+            <i class="fas fa-times close-modal" onclick="closeCheckoutModal()"></i>
+            <h3>Form Pengiriman barenbliss</h3>
+            <div class="form-group">
+                <label>Nama Lengkap Pembeli</label>
+                <input type="text" id="buyerName" placeholder="Masukkan nama Anda">
+            </div>
+            <div class="form-group">
+                <label>Nomor WhatsApp</label>
+                <input type="tel" id="buyerPhone" placeholder="Contoh: 0812345678">
+            </div>
+            <div class="form-group">
+                <label>Alamat Lengkap Tujuan</label>
+                <textarea id="buyerAddress" rows="3" placeholder="Tulis nama jalan, RT/RW, Kecamatan, Kota..."></textarea>
+            </div>
+            <button class="submit-wa-btn" onclick="sendToWhatsApp()"><i class="fab fa-whatsapp"></i> Ambil Pesanan Ke WhatsApp Toko</button>
+        </div>
+    </div>
+
+    <div class="chat-bubble-container">
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header-bot">
+                <div class="chat-bot-profile">
+                    <div class="chat-bot-avatar">B</div>
+                    <div class="chat-bot-info">
+                        <h4>Bliss Bot Asisten</h4>
+                        <span>Online • Siap membantu</span>
+                    </div>
+                </div>
+                <i class="fas fa-times" style="cursor:pointer;" onclick="toggleChatBot()"></i>
+            </div>
+            <div class="chat-body">
+                <div class="msg-bubble bot">
+                    Halo Kak! Selamat datang di barenbliss Official Store. Ada yang bisa Bliss bantu hari ini? ✨
+                </div>
+                <div class="chat-options">
+                    <button class="opt-btn" onclick="botResponse('promo')">🔥 Ada promo diskon apa hari ini?</button>
+                    <button class="opt-btn" onclick="botResponse('best')">🏆 Produk Best Seller nomor 1 apa?</button>
+                    <button class="opt-btn" onclick="botResponse('safety')">🌱 Apakah produk BNB aman & halal?</button>
+                    <button class="opt-btn" onclick="botResponse('human')">💬 Hubungi CS Manusia via WhatsApp</button>
+                </div>
+            </div>
+        </div>
+        <div class="chat-trigger" onclick="toggleChatBot()">
+            <i class="fas fa-comment-dots"></i>
+            <div class="notification-dot"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 barenbliss (BNB) Cosmetics Global. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const NOMOR_WA_TOKO = "628123456789"; 
+
+        const productsData = [
+            // === LIPS PRODUCTS (18 Produk) ===
+            { id: 1, name: "Peach Makes Perfect Lip Tint - 01 Paradise Found", category: "lips", price: 69000, img: "https://nihonmart.id/pub/media/catalog/product/cache/8a3fa81d90974d9a7299f2eff309979f/p/e/peach_makes_perfect_lip_tint_-_var-min.png", badge: "TikTok Viral" },
+            { id: 2, name: "Peach Makes Perfect Lip Tint - 02 Pretty Please", category: "lips", price: 69000, img: "https://nihonmart.id/pub/media/catalog/product/cache/8a3fa81d90974d9a7299f2eff309979f/p/e/peach_makes_perfect_lip_tint_-_var-min.png", badge: "Best Seller" },
+            { id: 3, name: "Peach Makes Perfect Lip Tint - 03 Take Change", category: "lips", price: 69000, img: "https://nihonmart.id/pub/media/catalog/product/cache/8a3fa81d90974d9a7299f2eff309979f/p/e/peach_makes_perfect_lip_tint_-_var-min.png", badge: "" },
+            { id: 4, name: "Peach Makes Perfect Lip Tint - 04 Never Settle", category: "lips", price: 69000, img: "https://nihonmart.id/pub/media/catalog/product/cache/8a3fa81d90974d9a7299f2eff309979f/p/e/peach_makes_perfect_lip_tint_-_var-min.png", badge: "" },
+            { id: 5, name: "Peach Makes Perfect Lip Tint - 05 Good Vibes", category: "lips", price: 69000, img: "https://nihonmart.id/pub/media/catalog/product/cache/8a3fa81d90974d9a7299f2eff309979f/p/e/peach_makes_perfect_lip_tint_-_var-min.png", badge: "Favorite" },
+            { id: 6, name: "Peach Makes Perfect Lip Tint - 06 Brave Enough", category: "lips", price: 69000, img: "https://nihonmart.id/pub/media/catalog/product/cache/8a3fa81d90974d9a7299f2eff309979f/p/e/peach_makes_perfect_lip_tint_-_var-min.png", badge: "" },
+            { id: 7, name: "Cherry Makes Cheerful Lip Velvet - 01 Blushed Cream", category: "lips", price: 69000, img: "https://img.lazcdn.com/g/p/aa1c0f089513de4cedfa8fcbed5a194f.jpg_720x720q80.jpg_.webp", badge: "Best Cozy" },
+            { id: 8, name: "Cherry Makes Cheerful Lip Velvet - 02 Rosewood Dream", category: "lips", price: 69000, img: "https://img.lazcdn.com/g/p/aa1c0f089513de4cedfa8fcbed5a194f.jpg_720x720q80.jpg_.webp", badge: "" },
+            { id: 9, name: "Cherry Makes Cheerful Lip Velvet - 03 Cherish Delight", category: "lips", price: 69000, img: "https://img.lazcdn.com/g/p/aa1c0f089513de4cedfa8fcbed5a194f.jpg_720x720q80.jpg_.webp", badge: "" },
+            { id: 10, name: "Cherry Makes Cheerful Lip Velvet - 04 Wine Thrill", category: "lips", price: 69000, img: "https://img.lazcdn.com/g/p/aa1c0f089513de4cedfa8fcbed5a194f.jpg_720x720q80.jpg_.webp", badge: "" },
+            { id: 11, name: "Berry Makes Comfort Lip Cream - 01 Berry Set", category: "lips", price: 69000, img: "https://images.soco.id/e9a532ed-c535-410c-aaad-827037c336c8-image-2-1632711724642", badge: "" },
+            { id: 12, name: "Berry Makes Comfort Lip Cream - 02 Pink Soul", category: "lips", price: 69000, img: "https://images.soco.id/e9a532ed-c535-410c-aaad-827037c336c8-image-2-1632711724642", badge: "" },
+            { id: 13, name: "Full Bloom Transferproof Matte Tint - 01 Fresh Dawn", category: "lips", price: 73000, img: "https://images.soco.id/0b1dfada-9ff6-4f05-b6cb-7d6b1f68a7e7-.jpg", badge: "12H Lock" },
+            { id: 14, name: "Full Bloom Transferproof Matte Tint - 02 Magical Mimosa", category: "lips", price: 73000, img: "https://images.soco.id/0b1dfada-9ff6-4f05-b6cb-7d6b1f68a7e7-.jpg", badge: "12H Lock" },
+            { id: 15, name: "Lily Makes Luminous Glow Tint", category: "lips", price: 72000, img: "https://guardianindonesia.co.id/media/catalog/product/3/1/3121972.png?auto=webp&format=png&width=640&height=800&fit=cover", badge: "Glow Glossy" },
+            { id: 16, name: "Ceramoist Glow Lip Serum", category: "lips", price: 63000, img: "https://down-id.img.susercontent.com/file/id-11134201-23020-25u0vs2873nv33@resize_w450_nl.webp", badge: "Skincare Lips" },
+            { id: 17, name: "Butter Rush Vitamin Lip Mask", category: "lips", price: 45000, img: "https://down-id.img.susercontent.com/file/id-11134207-7r98p-lohofrpozr7dd5@resize_w450_nl.webp", badge: "" },
+            { id: 18, name: "Lab Power Oléactif Lip Oil", category: "lips", price: 59000, img: "https://www.soco.id/cdn-cgi/image/w=360,format=auto,quality=100,dpr=1.5/https://images.soco.id/3f104dfb-4c56-4fd0-af80-b7b22b602b49-.jpg", badge: "Moisturizing" },
+
+            // === FACE BASE & COMPLEXION (14 Produk) ===
+            { id: 19, name: "True Beauty Inside Cushion - 01 Light Petal", category: "face", price: 149000, img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//88/MTA-50058131/barenbliss_barenbliss_-_true_beauty_inside_cushion_spf_45_pa---_full06_sed1pq0v.jpg", badge: "High Cover" },
+            { id: 20, name: "True Beauty Inside Cushion - 02 Natural Blossom", category: "face", price: 149000, img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//88/MTA-50058131/barenbliss_barenbliss_-_true_beauty_inside_cushion_spf_45_pa---_full06_sed1pq0v.jpg", badge: "High Cover" },
+            { id: 21, name: "True Beauty Inside Cushion - 03 Beige Choco", category: "face", price: 149000, img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//88/MTA-50058131/barenbliss_barenbliss_-_true_beauty_inside_cushion_spf_45_pa---_full06_sed1pq0v.jpg", badge: "High Cover" },
+            { id: 22, name: "Soul-Matte Loose Powder - 01 Light Vanilla", category: "face", price: 85000, img: "https://d1d8o7q9jg8pjk.cloudfront.net/p/lg_62b6d9fc6e0b8.jpeg", badge: "Oil Control" },
+            { id: 23, name: "Soul-Matte Loose Powder - 02 Medium Mango", category: "face", price: 85000, img: "https://d1d8o7q9jg8pjk.cloudfront.net/p/lg_62b6d9fc6e0b8.jpeg", badge: "Oil Control" },
+            { id: 24, name: "Fine To Refine Compact Powder - 01 Fair Light", category: "face", price: 110000, img: "https://images.soco.id/8464272a-0fb6-4978-9428-ead29dc133aa-.jpg", badge: "Long Lasting" },
+            { id: 25, name: "Fine To Refine Compact Powder - 02 Natural Beige", category: "face", price: 110000, img: "https://images.soco.id/8464272a-0fb6-4978-9428-ead29dc133aa-.jpg", badge: "Long Lasting" },
+            { id: 26, name: "Fine To Refine Compact Powder - 03 Organic Sand", category: "face", price: 110000, img: "https://images.soco.id/8464272a-0fb6-4978-9428-ead29dc133aa-.jpg", badge: "" },
+            { id: 27, name: "Start-Over Concealer - 01 Cool Porcelain", category: "face", price: 79000, img: "https://images.soco.id/5a9e3141-6a12-4f90-a14b-1fd8266ab2e4-.jpg", badge: "Brightening" },
+            { id: 28, name: "Start-Over Concealer - 02 Neutral Beige", category: "face", price: 79000, img: "https://images.soco.id/5a9e3141-6a12-4f90-a14b-1fd8266ab2e4-.jpg", badge: "" },
+            { id: 29, name: "Locklook Matte 16H Setting Spray", category: "face", price: 71000, img: "https://images.soco.id/ce2977bb-852b-4e66-b3a8-200243ddd166-.jpg", badge: "Waterproof Fix" },
+            { id: 30, name: "Bloomdew Moonlight Mesh Cushion", category: "face", price: 159000, img: "https://images.soco.id/45ee628d-dc99-4e8e-98d5-305b01335d8d-image-2-1742961891257", badge: "New Arrival" },
+            { id: 31, name: "Light Lock Highlighting Powder", category: "face", price: 79000, img: "https://images.soco.id/a37954b9-b363-4721-9520-531f261efa10-image-0-1723432838267", badge: "" },
+            { id: 32, name: "Bloomatte Stay Confident 2-in-1 Foundation", category: "face", price: 129000, img: "https://down-id.img.susercontent.com/file/id-11134207-7r991-lrprncywao8709@resize_w450_nl.webp", badge: "Flawless Base" },
+
+            // === EYES & CHEEK (9 Produk) ===
+            { id: 33, name: "Roll To Volume Fiber Mascara", category: "eyes", price: 82000, img: "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//catalog-image/99/MTA-104333768/barenbliss_barenbliss_-_roll_to_volume_mascara_full01_bh5g029t.jpg", badge: "Lentik Tebal" },
+            { id: 34, name: "Dream Chaser Quad Eyeshadow - 01 Honey Clump", category: "eyes", price: 109000, img: "https://barenbliss.com/cdn/shop/files/DreamChaserQuadEyeshadowPalette06_590x.jpg?v=1721113290", badge: "Cute Palette" },
+            { id: 35, name: "Dream Chaser Quad Eyeshadow - 02 Coral Avenue", category: "eyes", price: 109000, img: "https://barenbliss.com/cdn/shop/files/DreamChaserQuadEyeshadowPalette06_590x.jpg?v=1721113290", badge: "" },
+            { id: 36, name: "Spark-Tacular Liquid Highlighter", category: "eyes", price: 79000, img: "https://image.femaledaily.com/dyn/210/images/prod-pics/product_1674618390_prd_front__800x800.jpg", badge: "" },
+            { id: 37, name: "Moist Mochi Paste Powder Blush - 01 Berry Lava", category: "eyes", price: 72000, img: "https://barenbliss.com/cdn/shop/files/MoistMochiPastePowderBlush01_1200x.jpg?v=1720776245", badge: "Fluffy Matte" },
+            { id: 38, name: "Moist Mochi Paste Powder Blush - 02 Peach Flush", category: "eyes", price: 72000, img: "https://barenbliss.com/cdn/shop/files/MoistMochiPastePowderBlush01_1200x.jpg?v=1720776245", badge: "" },
+            { id: 39, name: "Like A Pro Shockproof Eyeliner", category: "eyes", price: 65000, img: "https://www.soco.id/cdn-cgi/image/w=360,format=auto,quality=100,dpr=1.5/https://images.soco.id/6e3e237b-d7f2-462d-9ecb-6ed85fbf1125-.jpg", badge: "" },
+            { id: 40, name: "Make Me Brow Cushion Eyebrow", category: "eyes", price: 75000, img: "https://www.soco.id/cdn-cgi/image/w=360,format=auto,quality=100,dpr=1.5/https://images.soco.id/2384d232-9bfa-4c75-a597-e6ed7e93660d-image-0-1632711969837", badge: "Natural Korea" },
+            { id: 41, name: "Set N Slick Lasting Brow Cara", category: "eyes", price: 65000, img: "https://www.soco.id/cdn-cgi/image/w=360,format=auto,quality=100,dpr=1.5/https://images.soco.id/d20561e8-0d1f-4668-ba39-27fb4323ef00-.jpg", badge: "Lock Alis" },
+
+            // === SKINCARE SERIES (5 Produk) ===
+            { id: 42, name: "K.O! Kombucha Deep Cleansing Balm", category: "skincare", price: 115000, img: "https://image.femaledaily.com/dyn/210/images/prod-pics/2a7ca97f04725ab929c125518dca7880.jpg", badge: "Melt Makeup" },
+            { id: 43, name: "Double Shot C Day & Night Serum", category: "skincare", price: 159000, img: "https://www.soco.id/cdn-cgi/image/w=360,format=auto,quality=100,dpr=1.5/https://images.soco.id/c7be6efd-b922-4649-b13e-ba723088339d-.jpg", badge: "Dual Formula" },
+            { id: 44, name: "Pimple Warrior Salicylic Acne Lotion", category: "skincare", price: 75000, img: "https://www.soco.id/cdn-cgi/image/w=360,format=auto,quality=100,dpr=1.5/https://images.soco.id/7622f515-87eb-4e78-8a35-7401a62fc68b-.jpg", badge: "Acne Care" },
+            { id: 45, name: "Meta Glow Dual Vitamin C Toner", category: "skincare", price: 89000, img: "https://down-id.img.susercontent.com/file/aea55a6ceb723cf27296fadd054c36ee_tn", badge: "Brightening" },
+            { id: 46, name: "Glow Bottle Lavish Lip Mask", category: "skincare", price: 49000, img: "https://images.soco.id/0ad0c0e6-5b30-4cc5-844e-86a74f2505b5-.jpg", badge: "Overnight" },
+
+            // === BODY CARE (4 Produk) ===
+            { id: 47, name: "Into Glow! Mon Chéri Body Wash", category: "bodycare", price: 79000, img: "https://www.soco.id/cdn-cgi/image/w=360,format=auto,quality=100,dpr=1.5/https://images.soco.id/41146c3f-036f-4354-b0d3-7b66abb81f8e-.jpg", badge: "Brightening" },
+            { id: 48, name: "Cheerio Acne Clear Body Wash", category: "bodycare", price: 79000, img: "https://www.soco.id/cdn-cgi/image/w=360,format=auto,quality=100,dpr=1.5/https://images.soco.id/397fa0f9-07d2-4874-bd05-bbc450d31c05-.jpg", badge: "Body Acne" },
+            { id: 49, name: "Into Glow! Mon Chéri Body Lotion", category: "bodycare", price: 89000, img: "https://www.soco.id/cdn-cgi/image/w=360,format=auto,quality=100,dpr=1.5/https://images.soco.id/4394bcfb-cc61-45b2-9525-c0739d5f644f-.jpg", badge: "Fragrance" },
+            { id: 50, name: "Cheerio Acne Clear Body Lotion", category: "bodycare", price: 89000, img: "https://www.soco.id/cdn-cgi/image/w=360,format=auto,quality=100,dpr=1.5/https://images.soco.id/dc8a4496-fbb1-48c8-9c7c-3423beaa2fba-.jpg", badge: "Smooth Skin" }
+        ];
+
+        let cart = [];
+        let currentCategory = 'all';
+
+        function renderProducts(data) {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+            data.forEach(prod => {
+                grid.innerHTML += `
+                    <div class="card">
+                        ${prod.badge ? `<span class="badge">${prod.badge}</span>` : ''}
+                        <div class="img-box"><img src="${prod.img}" alt="${prod.name}"></div>
+                        <div class="info">
+                            <div>
+                                <p class="category-tag">BNB ${prod.category.toUpperCase()}</p>
+                                <h3 class="product-title">${prod.name}</h3>
+                            </div>
+                            <div>
+                                <p class="price">Rp ${prod.price.toLocaleString('id-ID')}</p>
+                                <button class="add-btn" onclick="addToCart(${prod.id})">+ Tambah</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterProducts() {
+            const searchValue = document.getElementById('smartSearch').value.toLowerCase();
+            const filtered = productsData.filter(prod => {
+                const matchesCategory = (currentCategory === 'all' || prod.category === currentCategory);
+                return matchesCategory && prod.name.toLowerCase().includes(searchValue);
+            });
+            renderProducts(filtered);
+        }
+
+        function changeCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            filterProducts();
+        }
+
+        function toggleCart() { document.getElementById('cartSidebar').classList.toggle('active'); }
+
+        function addToCart(id) {
+            const itemLama = cart.find(p => p.id === id);
+            if(itemLama) { itemLama.qty += 1; } 
+            else {
+                const asli = productsData.find(p => p.id === id);
+                cart.push({...asli, qty: 1});
+            }
+            updateCart();
+        }
+
+        function changeQty(id, change) {
+            const item = cart.find(p => p.id === id);
+            item.qty += change;
+            if(item.qty <= 0) { cart = cart.filter(p => p.id !== id); }
+            updateCart();
+        }
+
+        function updateCart() {
+            const container = document.getElementById('cart-items');
+            const totalLabel = document.getElementById('total-price');
+            const countLabel = document.getElementById('count');
+            let totalHarga = 0, totalBarang = 0;
+            container.innerHTML = '';
+
+            cart.forEach(item => {
+                totalHarga += (item.price * item.qty);
+                totalBarang += item.qty;
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <img src="${item.img}" class="cart-item-img">
+                        <div style="flex-grow:1;">
+                            <h4>${item.name}</h4>
+                            <p style="color:var(--bnb-dark-pink); font-weight:bold; font-size:0.85rem;">Rp ${(item.price * item.qty).toLocaleString('id-ID')}</p>
+                            <div class="quantity-control">
+                                <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                                <span>${item.qty}</span>
+                                <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            countLabel.innerText = totalBarang;
+            totalLabel.innerText = "Rp " + totalHarga.toLocaleString('id-ID');
+            if(cart.length === 0) container.innerHTML = `<p style="text-align:center; color:#999; margin-top:20px;">Keranjang kosong</p>`;
+        }
+
+        function openCheckoutModal() {
+            if(cart.length === 0) { alert("Keranjang belanja kosong!"); return; }
+            toggleCart();
+            document.getElementById('checkoutModal').classList.add('active');
+        }
+
+        function closeCheckoutModal() { document.getElementById('checkoutModal').classList.remove('active'); }
+
+        function sendToWhatsApp() {
+            const nama = document.getElementById('buyerName').value.trim();
+            const hp = document.getElementById('buyerPhone').value.trim();
+            const alamat = document.getElementById('buyerAddress').value.trim();
+
+            if(!nama || !hp || !alamat) { alert("Data form wajib diisi lengkap!"); return; }
+
+            let text = `*💖 ORDER barenbliss (BNB) OFFICIAL SHOP 💖*\n\n`;
+            text += `*👤 DATA PENERIMA:*\n• Nama: ${nama}\n• No. WA: ${hp}\n• Alamat: ${alamat}\n\n`;
+            text += `*📦 BARANG YANG DIPESAN:*\n`;
+
+            let subtotal = 0;
+            cart.forEach((item, i) => {
+                text += `${i + 1}. ${item.name} (x${item.qty}) -> Rp ${(item.price * item.qty).toLocaleString('id-ID')}\n`;
+                subtotal += (item.price * item.qty);
+            });
+
+            text += `\n*💵 TOTAL TAGIHAN:* Rp ${subtotal.toLocaleString('id-ID')}\n\n`;
+            text += `Mohon info ketersediaan stok ya kak. Terima kasih!`;
+
+            window.open(`https://api.whatsapp.com/send?phone=${NOMOR_WA_TOKO}&text=${encodeURIComponent(text)}`, '_blank');
+            cart = [];
+            updateCart();
+            closeCheckoutModal();
+        }
+
+        function toggleChatBot() {
+            document.getElementById('chatWindow').classList.toggle('active');
+        }
+
+        function botResponse(type) {
+            const chatBody = document.querySelector('.chat-body');
+            let botText = "";
+
+            if(type === 'promo') {
+                botText = "Hari ini kita ada promo Live TikTok potongan up to 40% dan exclusive bundling khusus checkout via web WA ini lho kak! Silahkan masukkan produk pilihan kakak ke kantong belanja ya. ✨";
+            } else if(type === 'best') {
+                botText = "Produk Best Seller nomor 1 saat ini adalah *Peach Makes Perfect Lip Tint* dan *True Beauty Inside Cushion* yang super flawless! 💕";
+            } else if(type === 'safety') {
+                botText = "Tentu saja kak! Semua produk barenbliss sudah Skincare-Infused, Cruelty-Free, serta bebas dari 2.000+ bahan berbahaya sehingga aman digunakan dan sudah tersertifikasi Halal serta BPOM. 🌿";
+            } else if(type === 'human') {
+                window.open(`https://api.whatsapp.com/send?phone=${NOMOR_WA_TOKO}&text=Halo%20CS%20barenbliss,%20saya%20butuh%20bantuan%20info%20produk`, '_blank');
+                return;
+            }
+
+            chatBody.innerHTML += `
+                <div class="msg-bubble bot" style="margin-top: 10px;">
+                    ${botText}
+                </div>
+            `;
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        // Jalankan render awal saat website dimuat
+        renderProducts(productsData);
+    </script>
+</body>
+</html>
